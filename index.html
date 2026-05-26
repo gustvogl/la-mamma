@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Massa Pizzaria</title>
+
+    <meta name="theme-color" content="#d62828">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/logo.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        barlow: ["Barlow", "sans-serif"],
+                    },
+                    colors: {
+                        primary: "#d62828",
+                        dark: "#1f1f1f",
+                        cream: "#fff7ed"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-barlow text-gray-800 bg-cream">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-[1200px] mx-auto flex items-center justify-between px-6 py-4">
+
+            <a href="#inicio" class="flex items-center gap-3">
+                <img src="assets/logo.png" alt="Logo Bella Massa" class="w-[82px] h-[82px] object-contain">
+                <span class="hidden sm:block text-2xl font-black text-dark">Bella Massa</span>
+            </a>
+
+            <button id="menuBtn" class="md:hidden text-3xl" aria-label="Abrir menu">☰</button>
+
+            <nav class="hidden md:block">
+                <ul class="flex gap-8 text-lg">
+                    <li><a href="#inicio" class="hover:text-primary transition font-semibold">Início</a></li>
+                    <li><a href="#cardapio" class="hover:text-primary transition font-semibold">Cardápio</a></li>
+                    <li><a href="#contato" class="hover:text-primary transition font-semibold">Contato</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="fixed top-0 right-[-100%] w-[75%] h-full bg-white shadow-2xl transition-all duration-300 p-8 md:hidden z-[99]">
+        <button id="closeBtn" class="text-3xl mb-8" aria-label="Fechar menu">✕</button>
+
+        <ul class="flex flex-col gap-6 text-xl font-semibold">
+            <li><a href="#inicio" class="menu-link hover:text-primary">Início</a></li>
+            <li><a href="#cardapio" class="menu-link hover:text-primary">Cardápio</a></li>
+            <li><a href="#contato" class="menu-link hover:text-primary">Contato</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <section id="inicio" class="pt-32 px-6 pb-16">
+            <div class="max-w-[1200px] mx-auto bg-white rounded-[40px] shadow-2xl overflow-hidden p-6 md:p-10 md:flex md:items-center md:gap-10">
+
+                <article class="md:w-[48%] text-center md:text-left">
+                    <span class="inline-block bg-red-100 text-primary px-5 py-2 rounded-full font-bold mb-5">
+                        🍕 Pizzaria artesanal
+                    </span>
+
+                    <h1 class="text-4xl md:text-6xl font-black leading-tight text-dark">
+                        O verdadeiro sabor da pizza artesanal
+                    </h1>
+
+                    <p class="mt-5 text-lg md:text-xl text-gray-600">
+                        Massa leve, molho caseiro, ingredientes frescos e muito queijo.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8 justify-center md:justify-start">
+                        <a href="#cardapio" class="bg-primary text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg hover:bg-red-700 hover:scale-105 transition">
+                            Ver Cardápio
+                        </a>
+
+                        <a href="https://wa.me/5515999999999" target="_blank" class="border border-dark text-dark px-8 py-4 rounded-full text-lg font-bold hover:bg-dark hover:text-white transition">
+                            Fazer Pedido
+                        </a>
+                    </div>
+                </article>
+
+                <figure class="md:w-[52%] mt-10 md:mt-0">
+                    <div class="w-full max-w-[500px] h-[500px] mx-auto rounded-[38px] overflow-hidden shadow-xl border-[6px] border-white relative bg-black">
+
+                        <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                            <source src="assets/banner.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="absolute inset-0 bg-black/25"></div>
+
+                        <img src="assets/logo.png" alt="Logo Bella Massa" class="absolute top-5 left-1/2 -translate-x-1/2 w-[135px] z-10 drop-shadow-2xl">
+
+                        <div class="absolute bottom-5 left-5 right-5 bg-white/90 backdrop-blur-md rounded-2xl p-4 text-left shadow-lg">
+                            <h3 class="text-xl font-black text-dark">Bella Massa</h3>
+                            <p class="text-sm text-gray-600">Aberto todos os dias das 18h às 00h</p>
+                        </div>
+                    </div>
+                </figure>
+
+            </div>
+        </section>
+
+        <section id="cardapio" class="max-w-[1200px] mx-auto px-6 py-16">
+
+            <div class="text-center mb-10">
+                <span class="text-primary font-bold text-lg">Nosso cardápio</span>
+                <h2 class="text-4xl md:text-5xl font-black text-dark mt-2">
+                    Escolha sua fome
+                </h2>
+                <p id="statusApi" class="text-sm text-gray-500 mt-3"></p>
+            </div>
+
+            <div id="areaCategorias" class="flex gap-4 overflow-x-auto pb-5 mb-10">
+                <p class="text-gray-500 font-bold">Carregando categorias...</p>
+            </div>
+
+            <h3 id="tituloCategoria" class="text-3xl font-black mb-8 text-primary">
+                Carregando...
+            </h3>
+
+            <div id="listaProdutos" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        </section>
+    </main>
+
+    <footer id="contato" class="mt-20 bg-dark text-white">
+        <div class="max-w-[1200px] mx-auto px-6 py-14 grid md:grid-cols-3 gap-8 text-center md:text-left">
+
+            <div>
+                <img src="assets/logo.png" alt="Logo Bella Massa" class="w-[100px] mx-auto md:mx-0 mb-4">
+                <h3 class="text-2xl font-black">Bella Massa Pizzaria</h3>
+                <p class="text-gray-300 mt-2">Pizza artesanal feita com carinho e bastante queijo.</p>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-bold mb-4">Contato</h4>
+                <p>📍 Rua Prof. Toledo, 500 - Sorocaba</p>
+                <p class="mt-2">📞 Whatsapp: (15) 99999-9999</p>
+            </div>
+
+            <div>
+                <h4 class="text-xl font-bold mb-4">Horário</h4>
+                <p>🕛 Todos os dias</p>
+                <p class="mt-2">18h às 00h</p>
+            </div>
+
+        </div>
+
+        <div class="text-center border-t border-white/10 py-5 text-gray-400">
+            © 2026 Bella Massa Pizzaria. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5515999999999" target="_blank" class="fixed right-5 bottom-5 bg-green-500 rounded-full p-3 shadow-2xl hover:scale-110 transition z-50">
+        <img src="https://cdn-icons-png.flaticon.com/512/220/220236.png" alt="Whatsapp" class="h-[45px]">
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
